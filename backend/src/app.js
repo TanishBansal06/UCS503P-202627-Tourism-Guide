@@ -17,14 +17,28 @@ const reviewRouter = require("./routes/review");
 const chatRouter = require("./routes/chat");
 const storyRouter = require("./routes/story");
 
+// Trust reverse proxy (Railway / cloud load balancers)
+app.set("trust proxy", 1);
+
 // Middlewares
 app.use(cors({
     origin: true,
     credentials: true
 }));
-app.use(express.json());
+app.use(express.json({ limit: "2mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
+
+// Structured HTTP request logger for Railway / production logs
+app.use((req, res, next) => {
+    const start = Date.now();
+    res.on("finish", () => {
+        const ms = Date.now() - start;
+        const ts = new Date().toISOString();
+        console.log(`[${ts}] ${req.method} ${req.originalUrl} ${res.statusCode} - ${ms}ms`);
+    });
+    next();
+});
 
 // Serve static web frontend
 app.use(express.static(path.join(__dirname, "../public")));
@@ -84,13 +98,23 @@ app.use((req, res, next) => {
     });
 });
 
+// Global error handler for clean error logging
+app.use((err, req, res, next) => {
+    console.error(`[${new Date().toISOString()}] ERROR ${req.method} ${req.originalUrl}:`, err.stack || err.message);
+    if (res.headersSent) return next(err);
+    res.status(err.status || 500).json({ error: err.message || "Internal Server Error" });
+});
+
 const PORT = process.env.PORT || 7777;
+const HOST = process.env.HOST || "0.0.0.0";
+
+let server;
 
 connectDB()
     .then(({ mode }) => {
-        app.listen(PORT, () => {
+        server = app.listen(PORT, HOST, () => {
             console.log("==================================================");
-            console.log(`🌍 Tourism Guide Planner is RUNNING on http://localhost:${PORT}`);
+            console.log(`🌍 Tourism Guide Planner is RUNNING on http://${HOST}:${PORT}`);
             console.log(`📦 Database Mode: ${mode === "mongo" ? "MongoDB Atlas" : "Embedded Local Data Store (No Setup Needed)"}`);
             console.log(`🤖 AI Chatbot: Active (Endpoints: /api/chat & /chat)`);
             console.log(`🖥️ Web Interface: Available at http://localhost:${PORT}`);
@@ -98,7 +122,36 @@ connectDB()
         });
     })
     .catch((err) => {
-        console.error("Critical server startup error:", err);
+        console.error(`[${new Date().toISOString()}] Critical server startup error:`, err);
+        process.exit(1);
     });
+
+// Graceful shutdown for Railway SIGTERM/SIGINT
+function shutdown(signal) {
+    console.log(`[${new Date().toISOString()}] Received ${signal}. Shutting down gracefully...`);
+    const closeMongoose = () => {
+        const mongoose = require("mongoose");
+        if (mongoose.connection && mongoose.connection.readyState !== 0) {
+            return mongoose.connection.close();
+        }
+        return Promise.resolve();
+    };
+
+    if (server) {
+        server.close(async () => {
+            await closeMongoose().catch(() => {});
+            console.log(`[${new Date().toISOString()}] Server closed cleanly.`);
+            process.exit(0);
+        });
+    } else {
+        closeMongoose().finally(() => process.exit(0));
+    }
+}
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));
+process.on("unhandledRejection", (reason) => {
+    console.error(`[${new Date().toISOString()}] Unhandled Rejection:`, reason);
+});
 
 module.exports = app;

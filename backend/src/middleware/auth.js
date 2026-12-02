@@ -17,7 +17,7 @@ const userAuth = async (req, res, next) => {
         }
 
         // Verify JWT token
-        const secret = process.env.JWT_SECRET || "tourism_guide_jwt_secret_key_2026";
+        const secret = process.env.JWT_SECRET || "tourism_guide_jwt_secret_key_2026_production";
         const decodedMessage = jwt.verify(token, secret);
         const { _id } = decodedMessage;
 
