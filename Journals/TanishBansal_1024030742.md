@@ -14,7 +14,6 @@ Outcome
 - Developed a clear understanding of the project requirements and workflow.
 - Completed the main project documentation.
 - Set up and organized the GitHub repository for further development.
-
 Week 2: Backend Setup and Database Connection
 Work Done
 - Started the backend development of the Tourism Guide Planner project.
@@ -33,7 +32,6 @@ Outcome
 - Created the main User model for tourists and guides.
 - Connected the backend application with the MongoDB database.
 - Improved understanding of how Express, MongoDB, and Mongoose work together.
-
 Week 3: Database Models and Backend Structure
 Work Done
 - Created the HistoricalPlace model.
@@ -52,7 +50,6 @@ Outcome
 - Created the basic backend structure for further API development.
 - Improved understanding of MongoDB relationships, API routes, and backend application flow.
 - Prepared the project for the next stage of API development and testing.
-
 Week 4: API Development and Backend Integration
 Work Done
 - Continued the backend development of the Tourism Guide Planner project.
@@ -73,7 +70,6 @@ Outcome
 - Created the main API flow for historical places, guides, bookings, and reviews.
 - Improved understanding of how routers, middleware, models, and MongoDB work together.
 - Prepared the backend for further API testing and frontend integration.
-
 Week 5: Backend API Testing and Preparation for Frontend Integration
 Work Done
 - Continued working on the backend of the Tourism Guide Planner project.
@@ -93,7 +89,6 @@ Outcome
 - Identified the importance of validating requests, handling errors, and protecting routes.
 - Prepared the backend for further testing and frontend integration.
 - Planned the next stage of development, including profile management and connecting the frontend to the backend.
-
 Week 6: Backend Improvements and Profile Management
 Work Done
 - Reviewed the existing backend structure and identified areas that needed improvement.
@@ -110,7 +105,6 @@ Outcome
 - Worked on making API responses and error handling more consistent.
 - Prepared user profile functionality for frontend integration.
 - Improved understanding of authentication, authorization, and request validation.
-
 Week 7: Frontend and Backend Integration
 Work Done
 - Started integrating the separately developed frontend with the backend.
@@ -127,7 +121,6 @@ Outcome
 - Established the communication flow between the frontend and Express backend.
 - Prepared authentication, historical places, and guide listing features for integration.
 - Improved understanding of how frontend applications communicate with REST APIs.
-
 Week 8: Booking, Review, and AI Chatbot Integration
 Work Done
 - Continued integrating the frontend with the backend APIs.
@@ -144,7 +137,6 @@ Outcome
 - Worked on connecting the AI chatbot with the project frontend.
 - Improved understanding of integrating multiple independently developed modules.
 - Prepared the main project features for complete application testing.
-
 Week 9: Complete Application Testing and Debugging
 Work Done
 - Tested the communication between the frontend and backend.
@@ -163,7 +155,6 @@ Outcome
 - Improved the communication between frontend, backend, and AI chatbot.
 - Worked on debugging and improving the overall application workflow.
 - Prepared the project for final review and demonstration.
-
 Week 10: Final Integration, Documentation, and GitHub Preparation
 Work Done
 - Reviewed the complete Tourism Guide Planner project.
