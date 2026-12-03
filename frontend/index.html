@@ -101,15 +101,10 @@
             </nav>
 
             <!-- User Auth Profile Actions -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <div id="auth-logged-out" class="flex items-center gap-1.5 sm:gap-2">
-                    <button onclick="quickLoginDemo('admin')" class="px-3 py-2 text-xs sm:text-sm font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-lg transition flex items-center gap-1.5" title="Instant Admin Access (No Details Required)">
-                        <i data-lucide="shield" class="w-4 h-4"></i>
-                        <span class="hidden sm:inline">Admin Login</span>
-                        <span class="sm:hidden">Admin</span>
-                    </button>
-                    <button onclick="openLoginModal()" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-orange-600 transition">Sign In</button>
-                    <button onclick="openSignupModal()" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg shadow-sm hover:shadow transition">Register</button>
+            <div class="flex items-center gap-3">
+                <div id="auth-logged-out" class="flex items-center gap-2">
+                    <button onclick="openLoginModal()" class="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-orange-600 transition">Sign In</button>
+                    <button onclick="openSignupModal()" class="px-4 py-2 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg shadow-sm hover:shadow transition">Register</button>
                 </div>
                 <div id="auth-logged-in" class="hidden flex items-center gap-3">
                     <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
@@ -735,11 +730,8 @@
             <!-- 1-Click Quick Login Section -->
             <div class="mb-6 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl border border-orange-200">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-orange-700 block mb-2 flex items-center gap-1">
-                    <i data-lucide="database" class="w-3.5 h-3.5"></i> Instant 1-Click Login (No Details Needed):
+                    <i data-lucide="database" class="w-3.5 h-3.5"></i> MongoDB Compass Accounts (1-Click Login):
                 </span>
-                <button onclick="quickLoginDemo('admin')" class="w-full mb-2.5 p-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm">
-                    <span>🛡️ Login as Admin (1-Click — No Credentials Needed)</span>
-                </button>
                 <div class="grid grid-cols-2 gap-2 text-xs mb-2.5">
                     <button onclick="quickLoginDemo('vikrant')" class="p-2.5 bg-white hover:bg-orange-600 hover:text-white rounded-xl border border-orange-300 font-bold transition text-slate-900 text-center shadow-xs">
                         👨‍🏫 Vikrant (Guide)
@@ -1193,9 +1185,6 @@
             } else if (role === 'guide') {
                 email = 'rajesh.guide@tourismguide.com';
                 pass = 'Guide@123';
-            } else if (role === 'admin') {
-                email = 'admin@tourismguide.com';
-                pass = 'Admin@123';
             }
 
             document.getElementById('login-email').value = email;

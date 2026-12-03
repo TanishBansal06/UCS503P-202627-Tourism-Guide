@@ -44,17 +44,19 @@ authRouter.post(["/signup", "/api/signup"], async (req, res) => {
         // Encrypt password
         const passwordHash = await bcrypt.hash(password, 10);
 
-        // Create new user
+        const safeRole = role === "guide" ? "guide" : "tourist";
+
+        // Create new user (Admin accounts cannot be self-registered)
         const user = new User({
             firstName: firstName.trim(),
             lastName: (lastName || "").trim() || "User",
             emailId: normalizedEmail,
             password: passwordHash,
-            role: role || "tourist",
+            role: safeRole,
             country: country || "International",
             languages: Array.isArray(languages) ? languages : ["English"],
             bio: bio || "Exploring historical monuments.",
-            guideProfile: role === "guide" ? (guideProfile || { experience: 1, availability: true }) : undefined
+            guideProfile: safeRole === "guide" ? (guideProfile || { experience: 1, availability: true }) : undefined
         });
 
         await user.save();
@@ -200,11 +202,6 @@ authRouter.get(["/demo-accounts", "/api/demo-accounts"], async (req, res) => {
             name: "Rajesh Sharma (Local Guide - Delhi)",
             emailId: "rajesh.guide@tourismguide.com",
             password: "Guide@123"
-        },
-        admin: {
-            name: "Platform Admin",
-            emailId: "admin@tourismguide.com",
-            password: "Admin@123"
         }
     });
 });
