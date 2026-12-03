@@ -101,10 +101,15 @@
             </nav>
 
             <!-- User Auth Profile Actions -->
-            <div class="flex items-center gap-3">
-                <div id="auth-logged-out" class="flex items-center gap-2">
-                    <button onclick="openLoginModal()" class="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-orange-600 transition">Sign In</button>
-                    <button onclick="openSignupModal()" class="px-4 py-2 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg shadow-sm hover:shadow transition">Register</button>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div id="auth-logged-out" class="flex items-center gap-1.5 sm:gap-2">
+                    <button onclick="quickLoginDemo('admin')" class="px-3 py-2 text-xs sm:text-sm font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-lg transition flex items-center gap-1.5" title="Instant Admin Access (No Details Required)">
+                        <i data-lucide="shield" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Admin Login</span>
+                        <span class="sm:hidden">Admin</span>
+                    </button>
+                    <button onclick="openLoginModal()" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-orange-600 transition">Sign In</button>
+                    <button onclick="openSignupModal()" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-lg shadow-sm hover:shadow transition">Register</button>
                 </div>
                 <div id="auth-logged-in" class="hidden flex items-center gap-3">
                     <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
@@ -183,8 +188,16 @@
                         <h2 class="text-2xl font-bold text-slate-900 tracking-tight font-serif-title">Historical Destinations</h2>
                         <p class="text-slate-500 text-sm mt-1">Explore iconic architecture, comprehensive historical books, and verified guide availability.</p>
                     </div>
-                    <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 self-start sm:self-auto">
-                        Showing <span id="place-count" class="text-orange-600 font-bold">0</span> Monuments
+                    <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+                        <div id="admin-places-actions" class="hidden">
+                            <button onclick="openAddPlaceModal()" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-1.5">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>Add Historical Place</span>
+                            </button>
+                        </div>
+                        <div class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+                            Showing <span id="place-count" class="text-orange-600 font-bold">0</span> Monuments
+                        </div>
                     </div>
                 </div>
 
@@ -198,10 +211,18 @@
         <section id="tab-guides" class="tab-pane hidden">
             <div class="bg-gradient-to-b from-orange-50/50 to-transparent py-10 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
                 <div class="max-w-7xl mx-auto">
-                    <div class="max-w-2xl">
-                        <span class="text-xs font-bold text-orange-600 tracking-widest uppercase">Verified Local Experts</span>
-                        <h2 class="text-3xl font-bold font-serif-title text-slate-900 mt-1">Hire a Local Tour Guide</h2>
-                        <p class="text-slate-600 text-sm mt-2">Connect with licensed, multilingual guides specialized in Indian architecture, court history, and hassle-free monument visits.</p>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="max-w-2xl">
+                            <span class="text-xs font-bold text-orange-600 tracking-widest uppercase">Verified Local Experts</span>
+                            <h2 class="text-3xl font-bold font-serif-title text-slate-900 mt-1">Hire a Local Tour Guide</h2>
+                            <p class="text-slate-600 text-sm mt-2">Connect with licensed, multilingual guides specialized in Indian architecture, court history, and hassle-free monument visits.</p>
+                        </div>
+                        <div id="admin-guides-actions" class="hidden self-start sm:self-auto">
+                            <button onclick="openAddGuideModal()" class="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition flex items-center gap-1.5">
+                                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                                <span>Add Local Guide</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Guide Filters -->
@@ -626,6 +647,10 @@
                                 <i data-lucide="user-check" class="w-4 h-4"></i>
                                 <span>Hire Guide for this Monument</span>
                             </button>
+                            <button id="modal-delete-place-btn" onclick="deletePlaceFromModal()" class="hidden w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-xl shadow transition flex items-center justify-center gap-2">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                <span>Remove Historical Place</span>
+                            </button>
                             <button onclick="askAIBoutCurrentPlace()" class="w-full mt-2 py-2.5 bg-white hover:bg-orange-50 text-orange-700 border border-orange-200 font-semibold text-xs rounded-xl transition flex items-center justify-center gap-2">
                                 <i data-lucide="bot" class="w-4 h-4"></i>
                                 <span>Ask AI Question About This</span>
@@ -710,8 +735,11 @@
             <!-- 1-Click Quick Login Section -->
             <div class="mb-6 p-4 bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl border border-orange-200">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-orange-700 block mb-2 flex items-center gap-1">
-                    <i data-lucide="database" class="w-3.5 h-3.5"></i> MongoDB Compass Accounts (1-Click Login):
+                    <i data-lucide="database" class="w-3.5 h-3.5"></i> Instant 1-Click Login (No Details Needed):
                 </span>
+                <button onclick="quickLoginDemo('admin')" class="w-full mb-2.5 p-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 shadow-sm">
+                    <span>🛡️ Login as Admin (1-Click — No Credentials Needed)</span>
+                </button>
                 <div class="grid grid-cols-2 gap-2 text-xs mb-2.5">
                     <button onclick="quickLoginDemo('vikrant')" class="p-2.5 bg-white hover:bg-orange-600 hover:text-white rounded-xl border border-orange-300 font-bold transition text-slate-900 text-center shadow-xs">
                         👨‍🏫 Vikrant (Guide)
@@ -730,8 +758,8 @@
                     <button onclick="quickLoginDemo('guide')" class="p-1.5 bg-white/80 hover:bg-orange-600 hover:text-white rounded-lg font-medium text-slate-700 text-center border border-orange-100">
                         👨‍🏫 Rajesh (Guide)
                     </button>
-                    <button onclick="quickLoginDemo('admin')" class="p-1.5 bg-white/80 hover:bg-orange-600 hover:text-white rounded-lg font-medium text-slate-700 text-center border border-orange-100">
-                        🛡️ Admin
+                    <button onclick="quickLoginDemo('tourist')" class="p-1.5 bg-white/80 hover:bg-orange-600 hover:text-white rounded-lg font-medium text-slate-700 text-center border border-orange-100">
+                        👤 Sarah (Tourist)
                     </button>
                 </div>
             </div>
@@ -871,6 +899,158 @@
         </div>
     </div>
 
+    <!-- 6. ADMIN: ADD HISTORICAL PLACE MODAL -->
+    <div id="admin-place-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeAddPlaceModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="mb-5">
+                <span class="text-xs font-bold text-orange-600 uppercase tracking-wider">Admin Control Panel</span>
+                <h3 class="text-2xl font-bold font-serif-title text-slate-900 mt-1">Add Historical Place</h3>
+                <p class="text-slate-500 text-xs mt-1">Publish a new monument or heritage destination to the platform.</p>
+            </div>
+            <form onsubmit="handleAddPlaceSubmit(event)" class="space-y-3.5 text-xs sm:text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Monument Name *</label>
+                        <input type="text" id="admin-place-name" required placeholder="e.g. Agra Fort" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Category *</label>
+                        <select id="admin-place-category" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                            <option value="monument">Monument</option>
+                            <option value="fort">Fort</option>
+                            <option value="palace">Palace</option>
+                            <option value="temple">Temple</option>
+                            <option value="museum">Museum</option>
+                            <option value="archaeological-site">Archaeological Site</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">City *</label>
+                        <input type="text" id="admin-place-city" required placeholder="e.g. Agra" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">State</label>
+                        <input type="text" id="admin-place-state" placeholder="e.g. Uttar Pradesh" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Country *</label>
+                        <input type="text" id="admin-place-country" required value="India" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block font-semibold text-slate-700 mb-1">Address *</label>
+                        <input type="text" id="admin-place-address" required placeholder="e.g. Rakabganj, Agra Fort Rd" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Established Year</label>
+                        <input type="number" id="admin-place-year" placeholder="e.g. 1573" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="block font-semibold text-slate-700 mb-1">Image URL</label>
+                        <input type="url" id="admin-place-image" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Visit Duration (mins)</label>
+                        <input type="number" id="admin-place-duration" value="90" min="15" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Short Description * (min 20 characters)</label>
+                    <textarea id="admin-place-desc" required rows="2" placeholder="Concise overview of the historical place..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Historical Background * (min 50 characters)</label>
+                    <textarea id="admin-place-history" required rows="3" placeholder="Who built it, when it was constructed, and major historical context..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Architecture Details</label>
+                    <input type="text" id="admin-place-arch" placeholder="e.g. Red sandstone fortress with marble palaces" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Interesting Facts (one per line)</label>
+                    <textarea id="admin-place-facts" rows="2" placeholder="Built by Emperor Akbar in 1565&#10;UNESCO World Heritage Site" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl shadow transition">
+                    Save & Publish Historical Place
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 7. ADMIN: ADD LOCAL GUIDE MODAL -->
+    <div id="admin-guide-modal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeAddGuideModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="mb-5">
+                <span class="text-xs font-bold text-orange-600 uppercase tracking-wider">Admin Control Panel</span>
+                <h3 class="text-2xl font-bold font-serif-title text-slate-900 mt-1">Add Local Guide</h3>
+                <p class="text-slate-500 text-xs mt-1">Register a verified local tour guide directly on the platform.</p>
+            </div>
+            <form onsubmit="handleAddGuideSubmit(event)" class="space-y-3.5 text-xs sm:text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">First Name *</label>
+                        <input type="text" id="admin-guide-fname" required placeholder="e.g. Vikram" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Last Name *</label>
+                        <input type="text" id="admin-guide-lname" required placeholder="e.g. Mehta" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Email *</label>
+                        <input type="email" id="admin-guide-email" required placeholder="guide@example.com" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Initial Password</label>
+                        <input type="text" id="admin-guide-password" value="Guide@123" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Country</label>
+                        <input type="text" id="admin-guide-country" value="India" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Experience (yrs)</label>
+                        <input type="number" id="admin-guide-exp" value="5" min="0" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Rate ($/hr)</label>
+                        <input type="number" id="admin-guide-rate" value="25" min="1" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Languages (comma-separated)</label>
+                    <input type="text" id="admin-guide-langs" value="English, Hindi" placeholder="English, Hindi, French" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Profile Photo URL (optional)</label>
+                    <input type="url" id="admin-guide-photo" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Guide Bio</label>
+                    <textarea id="admin-guide-bio" rows="2" placeholder="Certified local heritage guide specializing in Mughal and Rajput history." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-xl shadow transition">
+                    Create & Add Local Guide
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- ======================================================== -->
     <!-- JAVASCRIPT APPLICATION LOGIC                             -->
     <!-- ======================================================== -->
@@ -923,6 +1103,9 @@
             const inBox = document.getElementById('auth-logged-in');
             const touristNav = document.getElementById('tourist-nav-group');
             const guideNav = document.getElementById('guide-nav-group');
+            const navBookings = document.getElementById('nav-bookings');
+            const adminPlacesActions = document.getElementById('admin-places-actions');
+            const adminGuidesActions = document.getElementById('admin-guides-actions');
 
             if (user) {
                 outBox.classList.add('hidden');
@@ -935,15 +1118,29 @@
                     // GUIDE VIEW: Hide tourist navigation (Explore Places, Local Guides, Stories)
                     touristNav.classList.add('hidden');
                     guideNav.classList.remove('hidden');
+                    if (adminPlacesActions) adminPlacesActions.classList.add('hidden');
+                    if (adminGuidesActions) adminGuidesActions.classList.add('hidden');
                     document.getElementById('banner-text').innerHTML = `👨‍🏫 Welcome, Guide <strong>${user.firstName}</strong> — Access your tour booking requests and tourist reviews below.`;
                     switchTab('guide-requests');
                     loadGuideRequests();
                     loadGuideReviews();
                     renderGuideProfile();
+                } else if (user.role === 'admin') {
+                    // ADMIN VIEW: Manage Historical Places & Local Guides, NO My Bookings tab
+                    touristNav.classList.remove('hidden');
+                    guideNav.classList.add('hidden');
+                    if (navBookings) navBookings.classList.add('hidden');
+                    if (adminPlacesActions) adminPlacesActions.classList.remove('hidden');
+                    if (adminGuidesActions) adminGuidesActions.classList.remove('hidden');
+                    document.getElementById('banner-text').innerHTML = `🛡️ <strong>Admin Portal Active</strong> — Add or remove historical places and local guides directly.`;
+                    switchTab('places');
                 } else {
                     // TOURIST VIEW
                     touristNav.classList.remove('hidden');
                     guideNav.classList.add('hidden');
+                    if (navBookings) navBookings.classList.remove('hidden');
+                    if (adminPlacesActions) adminPlacesActions.classList.add('hidden');
+                    if (adminGuidesActions) adminGuidesActions.classList.add('hidden');
                     document.getElementById('banner-text').innerHTML = `✨ Welcome, <strong>${user.firstName}</strong> — Explore historical places, book local guides, and ask AI!`;
                     switchTab('places');
                 }
@@ -952,10 +1149,16 @@
                 inBox.classList.add('hidden');
                 touristNav.classList.remove('hidden');
                 guideNav.classList.add('hidden');
+                if (navBookings) navBookings.classList.remove('hidden');
+                if (adminPlacesActions) adminPlacesActions.classList.add('hidden');
+                if (adminGuidesActions) adminGuidesActions.classList.add('hidden');
                 currentUser = null;
                 document.getElementById('banner-text').innerHTML = `✨ Welcome to <strong>Tourism Guide Planner</strong> — Seamless heritage exploration & local guide booking.`;
                 switchTab('places');
             }
+
+            if (allPlaces.length > 0) renderPlaces(allPlaces);
+            if (allGuides.length > 0) renderGuides(allGuides);
             lucide.createIcons();
         }
 
@@ -1113,6 +1316,9 @@
 
         // ==================== TABS SWITCHING ====================
         function switchTab(tabId) {
+            if (tabId === 'bookings' && currentUser && currentUser.role === 'admin') {
+                tabId = 'places';
+            }
             document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('text-orange-600', 'bg-orange-50', 'font-semibold');
@@ -1193,10 +1399,17 @@
                                 <i data-lucide="book-open" class="w-4 h-4"></i>
                                 <span>Guide Book</span>
                             </button>
-                            <button onclick="openBookingForPlace('${p._id}')" class="py-2.5 px-3.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-semibold shadow transition flex items-center gap-1" title="Hire Guide">
-                                <i data-lucide="users" class="w-4 h-4"></i>
-                                <span>Hire Guide</span>
-                            </button>
+                            ${currentUser && currentUser.role === 'admin' ? `
+                                <button onclick="deleteHistoricalPlace('${p._id}')" class="py-2.5 px-3.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-semibold shadow transition flex items-center gap-1" title="Remove Historical Place">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    <span>Remove</span>
+                                </button>
+                            ` : `
+                                <button onclick="openBookingForPlace('${p._id}')" class="py-2.5 px-3.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-semibold shadow transition flex items-center gap-1" title="Hire Guide">
+                                    <i data-lucide="users" class="w-4 h-4"></i>
+                                    <span>Hire Guide</span>
+                                </button>
+                            `}
                         </div>
                     </div>
                 </div>
@@ -1272,6 +1485,15 @@
             }
 
             stopAudioGuide();
+            const bookBtn = document.getElementById('modal-book-guide-btn');
+            const deleteBtn = document.getElementById('modal-delete-place-btn');
+            if (currentUser && currentUser.role === 'admin') {
+                if (bookBtn) bookBtn.classList.add('hidden');
+                if (deleteBtn) deleteBtn.classList.remove('hidden');
+            } else {
+                if (bookBtn) bookBtn.classList.remove('hidden');
+                if (deleteBtn) deleteBtn.classList.add('hidden');
+            }
             document.getElementById('place-modal').classList.remove('hidden');
             lucide.createIcons();
         }
@@ -1404,10 +1626,17 @@
                                 <span class="text-[10px] text-slate-400 block font-medium">Hourly Rate</span>
                                 <span class="text-base font-bold text-slate-900">$${profile.hourlyRate || 25}<span class="text-xs font-normal text-slate-500">/hr</span></span>
                             </div>
-                            <button onclick="openBookingForGuide('${g._id}')" class="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
-                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
-                                <span>Book Tour</span>
-                            </button>
+                            ${currentUser && currentUser.role === 'admin' ? `
+                                <button onclick="deleteLocalGuide('${g._id}')" class="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    <span>Remove Guide</span>
+                                </button>
+                            ` : `
+                                <button onclick="openBookingForGuide('${g._id}')" class="px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                    <span>Book Tour</span>
+                                </button>
+                            `}
                         </div>
                     </div>
                 `;
@@ -1472,8 +1701,8 @@
                 openLoginModal();
                 return;
             }
-            if (currentUser.role === 'guide') {
-                alert('You are currently signed in as a Guide. Only tourists can hire guides.');
+            if (currentUser.role === 'guide' || currentUser.role === 'admin') {
+                alert('Only tourists can book a guide.');
                 return;
             }
 
@@ -1496,8 +1725,8 @@
                 openLoginModal();
                 return;
             }
-            if (currentUser.role === 'guide') {
-                alert('You are currently signed in as a Guide. Only tourists can hire guides.');
+            if (currentUser.role === 'guide' || currentUser.role === 'admin') {
+                alert('Only tourists can book a guide.');
                 return;
             }
 
@@ -2155,6 +2384,178 @@
                 }
             } catch (err) {
                 alert(err.message);
+            }
+        }
+
+        // ==================== ADMIN: ADD / REMOVE PLACES & GUIDES ====================
+        function openAddPlaceModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                alert('Admin access required.');
+                return;
+            }
+            document.getElementById('admin-place-modal').classList.remove('hidden');
+        }
+
+        function closeAddPlaceModal() {
+            document.getElementById('admin-place-modal').classList.add('hidden');
+        }
+
+        async function handleAddPlaceSubmit(e) {
+            e.preventDefault();
+            const token = localStorage.getItem('token');
+            if (!token) return alert('Admin session expired.');
+
+            const factsText = (document.getElementById('admin-place-facts').value || '').trim();
+            const interestingFacts = factsText
+                ? factsText.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+                : [];
+
+            const body = {
+                name: document.getElementById('admin-place-name').value.trim(),
+                category: document.getElementById('admin-place-category').value,
+                location: {
+                    city: document.getElementById('admin-place-city').value.trim(),
+                    state: document.getElementById('admin-place-state').value.trim(),
+                    country: document.getElementById('admin-place-country').value.trim() || 'India',
+                    address: document.getElementById('admin-place-address').value.trim()
+                },
+                establishedYear: document.getElementById('admin-place-year').value ? Number(document.getElementById('admin-place-year').value) : undefined,
+                avgVisitDurationMins: Number(document.getElementById('admin-place-duration').value) || 90,
+                imageUrl: document.getElementById('admin-place-image').value.trim(),
+                description: document.getElementById('admin-place-desc').value.trim(),
+                history: document.getElementById('admin-place-history').value.trim(),
+                architecture: document.getElementById('admin-place-arch').value.trim(),
+                interestingFacts
+            };
+
+            try {
+                const res = await fetch('/api/places', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('✅ Historical place added successfully!');
+                    closeAddPlaceModal();
+                    e.target.reset();
+                    await loadPlaces();
+                } else {
+                    alert('Failed to add place: ' + (data.error || 'Validation error'));
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function deleteHistoricalPlace(placeId) {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const place = allPlaces.find(p => String(p._id) === String(placeId));
+            const placeName = place ? place.name : 'this historical place';
+            if (!confirm(`Are you sure you want to permanently remove "${placeName}"?`)) return;
+
+            const token = localStorage.getItem('token');
+            try {
+                const res = await fetch(`/api/places/${placeId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert(`🗑️ "${placeName}" has been removed.`);
+                    await loadPlaces();
+                } else {
+                    alert(data.error || 'Failed to delete historical place');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function deletePlaceFromModal() {
+            if (!currentModalPlace) return;
+            const id = currentModalPlace._id;
+            closePlaceModal();
+            await deleteHistoricalPlace(id);
+        }
+
+        function openAddGuideModal() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                alert('Admin access required.');
+                return;
+            }
+            document.getElementById('admin-guide-modal').classList.remove('hidden');
+        }
+
+        function closeAddGuideModal() {
+            document.getElementById('admin-guide-modal').classList.add('hidden');
+        }
+
+        async function handleAddGuideSubmit(e) {
+            e.preventDefault();
+            const token = localStorage.getItem('token');
+            if (!token) return alert('Admin session expired.');
+
+            const body = {
+                firstName: document.getElementById('admin-guide-fname').value.trim(),
+                lastName: document.getElementById('admin-guide-lname').value.trim(),
+                emailId: document.getElementById('admin-guide-email').value.trim(),
+                password: document.getElementById('admin-guide-password').value || 'Guide@123',
+                country: document.getElementById('admin-guide-country').value.trim() || 'India',
+                experience: Number(document.getElementById('admin-guide-exp').value) || 3,
+                hourlyRate: Number(document.getElementById('admin-guide-rate').value) || 25,
+                languages: document.getElementById('admin-guide-langs').value,
+                profilePhoto: document.getElementById('admin-guide-photo').value.trim(),
+                bio: document.getElementById('admin-guide-bio').value.trim()
+            };
+
+            try {
+                const res = await fetch('/api/guides', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(body)
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert('✅ Local guide added successfully!');
+                    closeAddGuideModal();
+                    e.target.reset();
+                    await loadGuides();
+                } else {
+                    alert('Failed to add guide: ' + (data.error || 'Error creating guide'));
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
+            }
+        }
+
+        async function deleteLocalGuide(guideId) {
+            if (!currentUser || currentUser.role !== 'admin') return;
+            const guide = allGuides.find(g => String(g._id) === String(guideId));
+            const guideName = guide ? `${guide.firstName} ${guide.lastName}` : 'this guide';
+            if (!confirm(`Are you sure you want to remove local guide "${guideName}"?`)) return;
+
+            const token = localStorage.getItem('token');
+            try {
+                const res = await fetch(`/api/guides/${guideId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    alert(`🗑️ Local guide "${guideName}" has been removed.`);
+                    await loadGuides();
+                } else {
+                    alert(data.error || 'Failed to remove local guide');
+                }
+            } catch (err) {
+                alert('Error: ' + err.message);
             }
         }
     </script>

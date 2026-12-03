@@ -82,7 +82,67 @@ placeRouter.post(["/places", "/api/places"], userAuth, async (req, res) => {
             return res.status(403).json({ error: "Only platform administrators can add historical places" });
         }
 
-        const historicalPlace = new HistoricalPlace(req.body);
+        const body = req.body || {};
+        const name = (body.name || "").trim();
+        const city = (body.location?.city || body.city || "").trim();
+        const address = (body.location?.address || body.address || `${name}, ${city}`).trim();
+        const state = (body.location?.state || body.state || "").trim();
+        const country = (body.location?.country || body.country || "India").trim();
+
+        let description = (body.description || "").trim();
+        let history = (body.history || "").trim();
+
+        if (!name || !city) {
+            return res.status(400).json({ error: "Monument name and city are required." });
+        }
+
+        if (description.length < 20) {
+            description = `${description} Located in ${city}, ${country}, ${name} is an iconic heritage landmark.`.trim();
+        }
+        if (history.length < 50) {
+            history = `${history} ${name} in ${city}, ${country} stands as an enduring historical monument showcasing rich architectural heritage and cultural importance.`.trim();
+        }
+
+        let images = Array.isArray(body.images) ? body.images.filter(Boolean) : [];
+        if (images.length === 0 && body.imageUrl && body.imageUrl.trim()) {
+            images = [body.imageUrl.trim()];
+        }
+        if (images.length === 0) {
+            images = ["https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80"];
+        }
+
+        let interestingFacts = [];
+        if (Array.isArray(body.interestingFacts)) {
+            interestingFacts = body.interestingFacts.map(f => String(f).trim()).filter(Boolean);
+        } else if (typeof body.interestingFacts === "string" && body.interestingFacts.trim()) {
+            interestingFacts = body.interestingFacts.split(/\r?\n/).map(f => f.trim()).filter(Boolean);
+        }
+
+        const placePayload = {
+            name,
+            description,
+            history,
+            location: {
+                address,
+                city,
+                state,
+                country,
+                ...(body.location?.lat !== undefined || body.lat !== undefined ? { lat: Number(body.location?.lat ?? body.lat) } : {}),
+                ...(body.location?.lng !== undefined || body.lng !== undefined ? { lng: Number(body.location?.lng ?? body.lng) } : {})
+            },
+            category: body.category || "monument",
+            establishedYear: body.establishedYear ? Number(body.establishedYear) : undefined,
+            avgVisitDurationMins: body.avgVisitDurationMins ? Number(body.avgVisitDurationMins) : 90,
+            area: body.area || city,
+            architecture: (body.architecture || "Historic regional architectural craftsmanship.").trim(),
+            culturalImportance: (body.culturalImportance || `${name} is a celebrated cultural and architectural monument in ${city}.`).trim(),
+            audioGuideText: (body.audioGuideText || `Welcome to ${name} in ${city}. ${description}`).trim(),
+            images,
+            interestingFacts,
+            guideAvailable: body.guideAvailable !== undefined ? Boolean(body.guideAvailable) : true
+        };
+
+        const historicalPlace = new HistoricalPlace(placePayload);
         await historicalPlace.save();
 
         res.status(201).json({
