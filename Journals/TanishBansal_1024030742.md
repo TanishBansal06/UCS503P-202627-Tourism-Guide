@@ -1,4 +1,6 @@
 Weekly Work Journal – Tourism Guide Planner
+
+
 Week 1: Project Planning and Documentation
 Work Done
 - Finalized the idea for the Tourism Guide Planner project.
